@@ -101,3 +101,11 @@ Based on these results, Tuned SVD was selected to generate personalized movie re
 - **MAE (Mean Absolute Error):** Measures the average absolute difference between predicted and actual ratings.
 
 Lower RMSE and MAE values indicate better rating prediction performance.
+
+## Project Files
+
+- `Netflix_Movie_Recommendation_System.ipynb` – Complete project notebook containing data preprocessing, exploratory data analysis, model training, evaluation, and recommendations.
+- `netflix_top_10_recommendations.csv` – Top 10 personalized recommendations generated using the tuned SVD model.
+- `README.md` – Project documentation.
+
+**Note:** The trained model file (`netflix_svd_model.pkl`) is not included because of its large file size. It can be recreated by running the model training cells in the notebook.
