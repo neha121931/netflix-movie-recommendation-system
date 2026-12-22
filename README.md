@@ -65,8 +65,39 @@ Key findings:
 - Testing ratings: 96,215
 - Train-test split: 80:20
 
-### Model Evaluation
+## Model Evaluation
 
-| Metric | Result |
-|---|---:|
-| RMSE
+Three approaches were evaluated using the same training and testing split to compare recommendation performance.
+
+### Model Performance Comparison
+
+| Model | RMSE | MAE |
+|---|---:|---:|
+| BaselineOnly | 0.9975 | 0.8007 |
+| Original SVD | 1.0088 | 0.8060 |
+| Tuned SVD | **0.9952** | **0.7945** |
+
+### Best Model: Tuned SVD
+
+The SVD model was tuned using the following parameters:
+
+- `n_factors = 50`
+- `n_epochs = 30`
+- `lr_all = 0.005`
+- `reg_all = 0.05`
+- `random_state = 42`
+
+**Final evaluation results:**
+- RMSE: 0.9952
+- MAE: 0.7945
+
+Tuned SVD achieved the lowest RMSE and MAE among the three evaluated approaches. However, the improvement over the BaselineOnly model was modest.
+
+Based on these results, Tuned SVD was selected to generate personalized movie recommendations.
+
+### Evaluation Metrics
+
+- **RMSE (Root Mean Squared Error):** Measures the average magnitude of prediction errors, giving greater weight to larger errors.
+- **MAE (Mean Absolute Error):** Measures the average absolute difference between predicted and actual ratings.
+
+Lower RMSE and MAE values indicate better rating prediction performance.
